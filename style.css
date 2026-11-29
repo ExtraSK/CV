@@ -1021,12 +1021,11 @@ html.cursor-on button {
 }
 
 .job-card:first-child {
-  grid-column: span 2;
   background: linear-gradient(120deg, rgba(194, 255, 77, 0.07), rgba(102, 231, 255, 0.03) 55%, var(--card));
 }
 
 .job-card:first-child h4 {
-  font-size: 26px;
+  font-size: 22px;
 }
 
 .job-top {
@@ -1596,10 +1595,6 @@ a.contact-item:hover svg {
 
   .job-grid {
     grid-template-columns: 1fr;
-  }
-
-  .job-card:first-child {
-    grid-column: auto;
   }
 
   .job-card:first-child h4 {
