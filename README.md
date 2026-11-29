@@ -1,2 +1,3 @@
-# CV
-My CV for (minecraft) development.
+# ExtraSK
+
+CV site for ExtraSK, Minecraft developer.

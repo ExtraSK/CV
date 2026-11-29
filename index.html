@@ -1,362 +1,830 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="ExtraSK » Developer" />
-  <title>ExtraSK</title>
-  <link rel="icon" type="image/png" href="extraskicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ExtraSK / Minecraft Developer</title>
+<meta name="description" content="ExtraSK, Minecraft developer. Plugins, custom mechanics and performance work for Paper and Spigot servers." />
+<meta name="theme-color" content="#07080a" />
+<meta property="og:title" content="ExtraSK / Minecraft Developer" />
+<meta property="og:description" content="Plugins, custom mechanics and performance work for busy Minecraft servers." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" href="extraskicon.png" />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <header class="banner">
-      <div class="banner-avatar">
-        <img src="extraskicon.png" alt="ExtraSK" onerror="this.style.display='none'" />
-        <span class="avatar-letter">E</span>
-      </div>
-      <div class="banner-info">
-        <span class="banner-tag">Personal CV</span>
-        <h1 class="banner-name">ExtraSK</h1>
-        <span class="banner-role">Minecraft Developer</span>
-      </div>
-      <div class="banner-stats">
-        <div class="stat">
-          <span class="stat-num">1.4</span>
-          <span class="stat-lbl">Years active</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">6</span>
-          <span class="stat-lbl">Current teams</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" id="visitCount">...</span>
-          <span class="stat-lbl">Visits</span>
-        </div>
-      </div>
-    </header>
+<a class="skip" href="#top">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-    <nav class="nav-bar">
-      <a href="#about" class="nav-item active">About</a>
-      <a href="#skills" class="nav-item">Skills</a>
-      <a href="#experience" class="nav-item">Experience</a>
-      <a href="#plugins" class="nav-item">Plugins</a>
-      <a href="#work" class="nav-item">Work</a>
-      <a href="#contact" class="nav-item">Contact</a>
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">E</span>
+      <span class="brand-text">ExtraSK</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="head-cta" href="mailto:contact@extrask.site">Hire me</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#plugins">Plugins</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
 
-    <main class="grid-layout">
-      <section id="about" class="card card-wide">
-        <div class="card-head">
-          <h2 class="card-title">About me</h2>
-          <span class="card-index">01</span>
+<main id="top">
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="status"><span class="pulse"></span>Available for work</div>
+        <h1 class="hero-name" data-text="ExtraSK">
+          <span class="word"><span class="ch"><span>E</span></span><span class="ch"><span>x</span></span><span class="ch"><span>t</span></span><span class="ch"><span>r</span></span><span class="ch"><span>a</span></span></span><span class="word accent"><span class="ch"><span>S</span></span><span class="ch"><span>K</span></span></span>
+        </h1>
+        <p class="hero-lede">Minecraft developer. I build plugins, custom mechanics and the quiet performance fixes that keep busy servers online.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work" data-magnetic>See the work</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
         </div>
-        <div class="card-body text-body">
-          <p>I have been working with Minecraft servers for about a year and a half. Most of that time has been spent writing Skript, getting into Java, and fixing things that break at 2am.</p>
-          <p>I handle plugin development, custom items, bug fixing, and optimization. I am comfortable dropping into an existing codebase and shipping features without breaking what already works.</p>
-        </div>
-      </section>
+      </div>
 
-      <section id="skills" class="card card-half">
-        <div class="card-head">
-          <h2 class="card-title">Tech Stack</h2>
-          <span class="card-index">02</span>
-        </div>
-        <div class="card-body">
-          <div class="skills-list">
-            <div class="skill" data-val="80">
-              <div class="skill-head"><span>Java</span><span class="skill-val">80</span></div>
-              <div class="skill-track"><div class="skill-fill"></div></div>
-            </div>
-            <div class="skill" data-val="70">
-              <div class="skill-head"><span>Plugin Configuration</span><span class="skill-val">70</span></div>
-              <div class="skill-track"><div class="skill-fill"></div></div>
-            </div>
-            <div class="skill" data-val="65">
-              <div class="skill-head"><span>Skript</span><span class="skill-val">65</span></div>
-              <div class="skill-track"><div class="skill-fill"></div></div>
-            </div>
-            <div class="skill" data-val="65">
-              <div class="skill-head"><span>Optimization</span><span class="skill-val">65</span></div>
-              <div class="skill-track"><div class="skill-fill"></div></div>
-            </div>
-            <div class="skill" data-val="60">
-              <div class="skill-head"><span>HTML</span><span class="skill-val">60</span></div>
-              <div class="skill-track"><div class="skill-fill"></div></div>
-            </div>
-            <div class="skill" data-val="55">
-              <div class="skill-head"><span>CSS</span><span class="skill-val">55</span></div>
-              <div class="skill-track"><div class="skill-fill"></div></div>
-            </div>
-            <div class="skill" data-val="45">
-              <div class="skill-head"><span>Javascript</span><span class="skill-val">45</span></div>
-              <div class="skill-track"><div class="skill-fill"></div></div>
-            </div>
+      <aside class="player-card" data-tilt>
+        <div class="player-top">
+          <div class="avatar">
+            <img src="extraskicon.png" alt="ExtraSK avatar" onerror="this.style.display='none'" />
+            <span class="avatar-fallback">E</span>
           </div>
-          <div class="skills-tags">
-            <span>Paper</span>
-            <span>Spigot</span>
-            <span>Custom Mechanics</span>
-            <span>Custom Items</span>
-            <span>Bug Fixing</span>
-            <span>Performance</span>
-            <span>Skript Systems</span>
-            <span>Website Development</span>
+          <div class="player-id">
+            <span class="player-label">Player</span>
+            <span class="player-name">ExtraSK</span>
+            <span class="player-role">Minecraft Developer</span>
           </div>
         </div>
-      </section>
+        <div class="player-bars">
+          <div class="pbar"><span>Java</span><i style="--v:82%"></i></div>
+          <div class="pbar"><span>Skript</span><i style="--v:88%"></i></div>
+          <div class="pbar"><span>Performance</span><i style="--v:76%"></i></div>
+        </div>
+        <div class="player-foot">
+          <span><b>1.5+</b> years</span>
+          <span><b>20+</b> servers</span>
+          <span><b>6</b> plugins</span>
+        </div>
+      </aside>
+    </div>
 
-      <section id="experience" class="card card-half">
-        <div class="card-head">
-          <h2 class="card-title">Experience</h2>
-          <span class="card-index">03</span>
-        </div>
-        <div class="card-body">
-          <div class="exp-block">
-            <h3 class="exp-heading"><span class="dot live"></span>Current positions</h3>
-            <div class="timeline">
-              <div class="job">
-                <div class="job-head">
-                  <h4>Circus Network</h4>
-                  <span class="job-role">Founder + Developer</span>
-                </div>
-                <div class="job-meta">
-                  <span>1-2 months</span>
-                  <span class="meta-live">In development</span>
-                </div>
-                <p class="job-desc">Building core mechanics and adding unique plugins.</p>
-              </div>
-              <div class="job">
-                <div class="job-head">
-                  <h4>SpearmaceFFA</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta">
-                  <span>Members: 6,000</span>
-                  <span>Average In-Game: 50+</span>
-                </div>
-                <p class="job-desc">Maintaining server performance and shipping new features.</p>
-              </div>
-              <div class="job">
-                <div class="job-head">
-                  <h4>McFFA</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta">
-                  <span>Average In-Game: 50+</span>
-                </div>
-                <p class="job-desc">Actively fixing bugs and enchancing server-performance.</p>
-              </div>
-              <div class="job">
-                <div class="job-head">
-                  <h4>LunarSMP</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta">
-                  <span>scripted smp</span>
-                </div>
-                <p class="job-desc">Maintaining server performance and implementing features for easier recordings.</p>
-              </div>
-              <div class="job">
-                <div class="job-head">
-                  <h4>ClipFFA</h4>
-                  <span class="job-role">Head Developer</span>
-                </div>
-                <div class="job-meta">
-                  <span>In Development</span>
-                </div>
-                <p class="job-desc">Head of development, making core systems.</p>
-              </div>
-            </div>
-          </div>
+    <div class="wrap">
+      <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+    </div>
+  </section>
 
-          <div class="exp-block">
-            <h3 class="exp-heading"><span class="dot"></span>Past experience</h3>
-            <div class="timeline">
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>TestFFA</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta"><span>Owned by @Neverniy and @imefou</span></div>
-                <p class="job-desc">Built core plugins and systems.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>NetheriteMaceFFA</h4>
-                  <span class="job-role">Head Developer</span>
-                </div>
-                <div class="job-meta">
-                  <span>2+ months</span>
-                  <span>Members: 780</span>
-                  <span>Peak: 20-80</span>
-                  <span>(Clipffa redesign)</span>
-                </div>
-                <p class="job-desc">Leading development and ensuring smooth gameplay.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>NexFFA</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta"><span>Average In-Game: 60</span></div>
-                <p class="job-desc">Handling server systems and keeping gameplay stable.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>PigFFA</h4>
-                  <span class="job-role">Jr Developer</span>
-                </div>
-                <div class="job-meta"><span>Members: 4,000</span></div>
-                <p class="job-desc">Fixing bugs and making new features!</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>Mc-Royale</h4>
-                  <span class="job-role">Head Developer</span>
-                </div>
-                <div class="job-meta"><span>2 months</span><span>20+ per event</span></div>
-                <p class="job-desc">Fixed bugs and created custom items.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>Spearmace.fun</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta"><span>1 month</span><span>50+ Players per event</span></div>
-                <p class="job-desc">Fixing bugs and enchancing performance.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>CertifyFFA</h4>
-                  <span class="job-role">Head Developer</span>
-                </div>
-                <div class="job-meta"><span>4+ months</span><span>Members: 1,000</span><span>Peak: 100</span></div>
-                <p class="job-desc">Bug fixing and feature development.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>BreezeFFA</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta"><span>Members: 1,000</span><span>Peak: 25+</span></div>
-                <p class="job-desc">Bug fixing and Skript work.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>LeviathanFFA</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta"><span>3 months</span><span>Members: 500</span></div>
-                <p class="job-desc">Skript development and team collaboration.</p>
-              </div>
-              <div class="job muted">
-                <div class="job-head">
-                  <h4>Purged.xyz</h4>
-                  <span class="job-role">Developer</span>
-                </div>
-                <div class="job-meta"><span>Members: 400</span></div>
-                <p class="job-desc">Bug fixing and feature additions.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="plugins" class="card card-wide">
-        <div class="card-head">
-          <h2 class="card-title">Plugins</h2>
-          <span class="card-index">04</span>
-        </div>
-        <div class="card-body">
-          <div class="plugin-grid"> 
-            <a href="LobbyCore-1.0.2.1.jar" download class="plugin">
-              <span class="plugin-name">Lobby-core</span>
-              <span class="plugin-desc">Easy to configure lobby system.</span>
-            </a>
-            <a href="DigitalTokens-1.1.jar" download class="plugin">
-              <span class="plugin-name">Kill tokens</span>
-              <span class="plugin-desc">Digitally stored killtokens used for FFAs mainly.</span>
-            </a>
-            <a href="ConfigurableStats-1.0.0.jar" download class="plugin">
-              <span class="plugin-name">Stats</span>
-              <span class="plugin-desc">A /stats gui for smps and ffas.</span>
-            </a>
-            <a href="Killstreak-1.0.1.jar" download class="plugin">
-              <span class="plugin-name">Killstreaks</span>
-              <span class="plugin-desc">A killstreak-system that broadcasts milestones. Needs PlaceHolderAPI</span>
-            </a>
-            <a href="CombatTagPlugin-1.0.0.jar" download class="plugin">
-              <span class="plugin-name">Better-Combat</span>
-              <span class="plugin-desc">A combat system using the boss-bar.</span>
-            </a>
-            <a href="TrainingBots-1.0.0.jar" download class="plugin">
-              <span class="plugin-name">Training-Bots</span>
-              <span class="plugin-desc">A good and easy /bot for crystal pvp practice servers.</span>
-            </a>
-          </div>
-          <a href="https://modrinth.com/user/extrask" target="_blank" rel="noopener" class="btn">View all on Modrinth</a>
-        </div>
-      </section>
-
-      <section id="work" class="card card-wide">
-        <div class="card-head">
-          <h2 class="card-title">Work</h2>
-          <span class="card-index">05</span>
-        </div>
-        <div class="card-body">
-          <div class="plugin-grid">
-            <a href="https://desktop.extrask.site" target="_blank" rel="noopener" class="plugin">
-              <span class="plugin-name">Desktop</span>
-              <span class="plugin-desc">A cool virtual desktop with some nice features.</span>
-            </a>
-            <a href="https://music.extrask.site" target="_blank" rel="noopener" class="plugin">
-              <span class="plugin-name">OnlineAudio</span>
-              <span class="plugin-desc">A online music player, add audio files and play them online.</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="card card-wide">
-        <div class="card-head">
-          <h2 class="card-title">Contact</h2>
-          <span class="card-index">06</span>
-        </div>
-        <div class="card-body contact-grid">
-          <a href="mailto:contact@extrask.site" class="contact-item">
-            <span class="c-label">Email</span>
-            <span class="c-val">contact@extrask.site</span>
-          </a>
-          <a href="https://ko-fi.com/extrask" target="_blank" rel="noopener" class="contact-item">
-            <span class="c-label">KO-FI Page</span>
-            <span class="c-val">ko-fi.com/extrask</span>
-          </a>
-          <a href="https://github.com/extrask" target="_blank" rel="noopener" class="contact-item">
-            <span class="c-label">Github</span>
-            <span class="c-val">github.com/extrask</span>
-          </a>
-          <a href="https://modrinth.com/user/extrask" target="_blank" rel="noopener" class="contact-item">
-            <span class="c-label">Modrinth</span>
-            <span class="c-val">modrinth.com/user/extrask</span>
-          </a>
-          <div class="contact-item static">
-            <span class="c-label">Discord</span>
-            <span class="c-val">extrask</span>
-            <button id="copyDiscord" class="c-btn" data-copy="extrask">Copy</button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>ExtraSK <span class="sep">/</span> <span id="year"></span></p>
-    </footer>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Paper <i>//</i> Spigot <i>//</i> Skript <i>//</i> Java <i>//</i> Custom Items <i>//</i> GUIs <i>//</i> Performance <i>//</i> FFA <i>//</i> SMP <i>//</i></span>
+      <span>Paper <i>//</i> Spigot <i>//</i> Skript <i>//</i> Java <i>//</i> Custom Items <i>//</i> GUIs <i>//</i> Performance <i>//</i> FFA <i>//</i> SMP <i>//</i></span>
+    </div>
   </div>
 
-  <script src="script.js"></script>
-</body>
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="s-num">01</span>
+        <h2>About</h2>
+        <span class="s-line"></span>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead reveal">I spend my time inside Minecraft server development. Most of it in Skript, a growing amount in Java, and a fair share of it chasing bugs that only show up when fifty players are online at once.</p>
+        <div class="about-side reveal">
+          <p>I work on plugin development, custom items, bug fixing and optimization. Dropping into an existing codebase and shipping features without breaking what already works is the part I enjoy most.</p>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Sweden</dd></div>
+            <div><dt>Focus</dt><dd>Paper and Spigot</dd></div>
+            <div><dt>Stack</dt><dd>Java, Skript, JS</dd></div>
+            <div><dt>Experience</dt><dd>1.5+ years</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="s-num">02</span>
+        <h2>Skills</h2>
+        <span class="s-line"></span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-list">
+          <div class="skill reveal" data-val="80">
+            <div class="skill-head"><span>Java</span><span class="skill-val">0</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill reveal" data-val="70">
+            <div class="skill-head"><span>Plugin Configuration</span><span class="skill-val">0</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill reveal" data-val="65">
+            <div class="skill-head"><span>Skript</span><span class="skill-val">0</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill reveal" data-val="65">
+            <div class="skill-head"><span>Optimization</span><span class="skill-val">0</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill reveal" data-val="60">
+            <div class="skill-head"><span>HTML</span><span class="skill-val">0</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill reveal" data-val="55">
+            <div class="skill-head"><span>CSS</span><span class="skill-val">0</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill reveal" data-val="45">
+            <div class="skill-head"><span>JavaScript</span><span class="skill-val">0</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+        </div>
+        <div class="skill-side reveal">
+          <span class="side-label">Also working with</span>
+          <div class="skill-tags">
+            <span>Paper</span><span>Spigot</span><span>Custom Mechanics</span><span>Custom Items</span><span>Bug Fixing</span><span>Performance</span><span>Skript Systems</span><span>Website Development</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="s-num">03</span>
+        <h2>Experience</h2>
+        <span class="s-line"></span>
+      </div>
+
+      <h3 class="group-title reveal"><span class="dot live"></span>Current positions</h3>
+      <div class="job-grid">
+        <article class="job-card reveal" data-tilt>
+          <div class="job-top"><h4>Circus Network</h4><span class="tag">In development</span></div>
+          <span class="role">Founder + Developer</span>
+          <p>Building core mechanics and adding original plugins for a new network.</p>
+          <div class="job-meta"><span>1 to 2 months</span></div>
+        </article>
+        <article class="job-card reveal" data-tilt>
+          <div class="job-top"><h4>SpearmaceFFA</h4><span class="tag">Active</span></div>
+          <span class="role">Developer</span>
+          <p>Maintaining server performance and shipping new features.</p>
+          <div class="job-meta"><span>6,000 members</span><span>50+ online</span></div>
+        </article>
+        <article class="job-card reveal" data-tilt>
+          <div class="job-top"><h4>McFFA</h4><span class="tag">Active</span></div>
+          <span class="role">Developer</span>
+          <p>Fixing bugs and tightening server performance.</p>
+          <div class="job-meta"><span>50+ online</span></div>
+        </article>
+        <article class="job-card reveal" data-tilt>
+          <div class="job-top"><h4>LunarSMP</h4><span class="tag">Active</span></div>
+          <span class="role">Developer</span>
+          <p>Keeping the server stable and building features that make recording easier.</p>
+          <div class="job-meta"><span>Scripted SMP</span></div>
+        </article>
+        <article class="job-card reveal" data-tilt>
+          <div class="job-top"><h4>ClipFFA</h4><span class="tag">In development</span></div>
+          <span class="role">Head Developer</span>
+          <p>Leading development and building the core systems.</p>
+          <div class="job-meta"><span>Head of development</span></div>
+        </article>
+      </div>
+
+      <h3 class="group-title reveal"><span class="dot"></span>Past experience</h3>
+      <div class="past-list">
+        <div class="past-row reveal">
+          <div class="past-main"><h4>TestFFA</h4><span class="role">Developer</span><p>Built core plugins and systems.</p></div>
+          <div class="past-meta"><span>Owned by @Neverniy and @imefou</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>NetheriteMaceFFA</h4><span class="role">Head Developer</span><p>Led development and kept gameplay smooth.</p></div>
+          <div class="past-meta"><span>2+ months</span><span>780 members</span><span>Peak 20 to 80</span><span>ClipFFA redesign</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>NexFFA</h4><span class="role">Developer</span><p>Handling server systems and keeping gameplay stable.</p></div>
+          <div class="past-meta"><span>60 average online</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>PigFFA</h4><span class="role">Jr Developer</span><p>Fixing bugs and making new features.</p></div>
+          <div class="past-meta"><span>4,000 members</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>Mc-Royale</h4><span class="role">Head Developer</span><p>Fixed bugs and created custom items.</p></div>
+          <div class="past-meta"><span>2 months</span><span>20+ per event</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>Spearmace.fun</h4><span class="role">Developer</span><p>Fixing bugs and improving performance.</p></div>
+          <div class="past-meta"><span>1 month</span><span>50+ per event</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>CertifyFFA</h4><span class="role">Head Developer</span><p>Bug fixing and feature development.</p></div>
+          <div class="past-meta"><span>4+ months</span><span>1,000 members</span><span>Peak 100</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>BreezeFFA</h4><span class="role">Developer</span><p>Bug fixing and Skript work.</p></div>
+          <div class="past-meta"><span>1,000 members</span><span>Peak 25+</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>LeviathanFFA</h4><span class="role">Developer</span><p>Skript development and team collaboration.</p></div>
+          <div class="past-meta"><span>3 months</span><span>500 members</span></div>
+        </div>
+        <div class="past-row reveal">
+          <div class="past-main"><h4>Purged.xyz</h4><span class="role">Developer</span><p>Bug fixing and feature additions.</p></div>
+          <div class="past-meta"><span>400 members</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plugins">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="s-num">04</span>
+        <h2>Plugins</h2>
+        <span class="s-line"></span>
+      </div>
+      <div class="plugin-grid">
+        <a class="plugin-card reveal" href="LobbyCore-1.0.2.1.jar" download data-tilt>
+          <span class="p-index">01</span>
+          <span class="p-name">LobbyCore</span>
+          <span class="p-desc">Easy to configure lobby system.</span>
+          <span class="p-action">Download <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg></span>
+        </a>
+        <a class="plugin-card reveal" href="DigitalTokens-1.1.jar" download data-tilt>
+          <span class="p-index">02</span>
+          <span class="p-name">Kill tokens</span>
+          <span class="p-desc">Digitally stored killtokens used for FFAs mainly.</span>
+          <span class="p-action">Download <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg></span>
+        </a>
+        <a class="plugin-card reveal" href="ConfigurableStats-1.0.0.jar" download data-tilt>
+          <span class="p-index">03</span>
+          <span class="p-name">Stats</span>
+          <span class="p-desc">A /stats gui for SMPs and FFAs.</span>
+          <span class="p-action">Download <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg></span>
+        </a>
+        <a class="plugin-card reveal" href="Killstreak-1.0.1.jar" download data-tilt>
+          <span class="p-index">04</span>
+          <span class="p-name">Killstreaks</span>
+          <span class="p-desc">A killstreak system that broadcasts milestones. Needs PlaceholderAPI.</span>
+          <span class="p-action">Download <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg></span>
+        </a>
+        <a class="plugin-card reveal" href="CombatTagPlugin-1.0.0.jar" download data-tilt>
+          <span class="p-index">05</span>
+          <span class="p-name">Better Combat</span>
+          <span class="p-desc">A combat system built on the boss bar.</span>
+          <span class="p-action">Download <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg></span>
+        </a>
+        <a class="plugin-card reveal" href="TrainingBots-1.0.0.jar" download data-tilt>
+          <span class="p-index">06</span>
+          <span class="p-name">Training Bots</span>
+          <span class="p-desc">A simple /bot for crystal PvP practice servers.</span>
+          <span class="p-action">Download <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg></span>
+        </a>
+      </div>
+      <a class="text-link reveal" href="https://modrinth.com/user/extrask" target="_blank" rel="noopener">View all on Modrinth <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="s-num">05</span>
+        <h2>Work</h2>
+        <span class="s-line"></span>
+      </div>
+      <div class="work-grid">
+        <a class="work-card reveal" href="https://desktop.extrask.site" target="_blank" rel="noopener" data-tilt>
+          <span class="win"><i></i><i></i><i></i><em>desktop.extrask.site</em></span>
+          <span class="w-body">
+            <span class="w-name">Desktop</span>
+            <span class="w-desc">A virtual desktop in the browser, with windows, apps and a few nice touches.</span>
+            <span class="w-link">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+          </span>
+        </a>
+        <a class="work-card reveal" href="https://music.extrask.site" target="_blank" rel="noopener" data-tilt>
+          <span class="win"><i></i><i></i><i></i><em>music.extrask.site</em></span>
+          <span class="w-body">
+            <span class="w-name">OnlineAudio</span>
+            <span class="w-desc">An online music player. Add audio files and play them anywhere.</span>
+            <span class="w-link">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="s-num">06</span>
+        <h2>Contact</h2>
+        <span class="s-line"></span>
+      </div>
+      <p class="contact-lead reveal">Got a server that needs work? Send a message.</p>
+      <a class="contact-mail reveal" href="mailto:contact@extrask.site">contact@extrask.site</a>
+      <div class="contact-grid">
+        <a class="contact-item reveal" href="https://ko-fi.com/extrask" target="_blank" rel="noopener">
+          <span class="c-label">Ko-fi</span><span class="c-val">ko-fi.com/extrask</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        </a>
+        <a class="contact-item reveal" href="https://github.com/extrask" target="_blank" rel="noopener">
+          <span class="c-label">GitHub</span><span class="c-val">github.com/extrask</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        </a>
+        <a class="contact-item reveal" href="https://modrinth.com/user/extrask" target="_blank" rel="noopener">
+          <span class="c-label">Modrinth</span><span class="c-val">modrinth.com/user/extrask</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        </a>
+        <div class="contact-item static reveal">
+          <span class="c-label">Discord</span><span class="c-val">extrask</span>
+          <button class="copy-btn" id="copyDiscord" data-copy="extrask">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="f-brand">ExtraSK</span>
+    <span class="f-note">Minecraft development</span>
+    <span class="f-year"><span id="year"></span> / <span id="visitCount">...</span> visits</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status">Copied to clipboard</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"ExtraSK","email":"contact@extrask.site","url":"https://extrask.site","jobTitle":"Minecraft Developer","sameAs":["https://github.com/extrask","https://modrinth.com/user/extrask","https://ko-fi.com/extrask"]}
+</script>
+<script src="script.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
 </html>
